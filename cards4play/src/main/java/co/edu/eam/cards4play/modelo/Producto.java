@@ -30,6 +30,9 @@ public abstract class Producto {
     public double getPrecioUsd() { return precioUsd; }
     public double getPrecioCop() { return precioCop; }
 
+        
+    public void restaurarId(String id) { this.id = id; }
+
     public void actualizar(String nombre, double precioUsd) {
         validar(nombre, precioUsd);
         this.nombre = nombre;
@@ -42,7 +45,7 @@ public abstract class Producto {
         if (tasa <= 0) {
             throw new SolicitudInvalidaException("La tasa de cambio debe ser mayor que cero");
         }
-        this.precioCop = precioUsd * tasa;
+         this.precioCop = Math.round(precioUsd * tasa * 100.0) / 100.0;
     }
 
     /** Los boosters vendidos dejan de estar disponibles; el resto siempre lo está. */

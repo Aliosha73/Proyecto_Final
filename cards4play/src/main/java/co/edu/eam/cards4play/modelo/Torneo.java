@@ -37,6 +37,10 @@ public class Torneo {
     public int getMaxParticipantes() { return maxParticipantes; }
     public List<Cliente> getParticipantes() { return Collections.unmodifiableList(participantes); }
 
+
+        
+    public void restaurarId(String id) { this.id = id; }
+
     public boolean hayCupo() {
         return participantes.size() < maxParticipantes;
     }

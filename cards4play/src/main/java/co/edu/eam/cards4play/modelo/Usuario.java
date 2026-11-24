@@ -26,6 +26,11 @@ public abstract class Usuario {
     public String getNombreUsuario() { return nombreUsuario; }
     public Rol getRol() { return rol; }
 
+        
+    public String getContrasena() { return contrasena; }
+
+    public void restaurarId(String id) { this.id = id; }
+
     public boolean esAdmin() {
         return rol == Rol.ADMIN;
     }

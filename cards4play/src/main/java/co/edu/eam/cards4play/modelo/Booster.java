@@ -34,6 +34,17 @@ public class Booster extends Producto {
         return abierto ? Collections.unmodifiableList(cartas) : List.of();
     }
 
+        /** Solo lo usa la persistencia (necesita las cartas aunque el booster esté cerrado). */
+    public List<Carta> getCartasParaGuardar() {
+        return Collections.unmodifiableList(cartas);
+    }
+
+    /** Solo lo usa la persistencia: restaura el estado guardado en el JSON. */
+    public void restaurarEstado(boolean vendido, boolean abierto) {
+        this.vendido = vendido;
+        this.abierto = abierto;
+    }
+
     @Override
     public boolean estaDisponible() {
         return !vendido;
