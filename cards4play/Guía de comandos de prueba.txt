@@ -1,0 +1,45 @@
+Guía de comandos de prueba
+
+# Ejecutar la imagen mapeando el puerto 4567 y limpiando al salir (--rm)
+
+docker run --rm -p 4567:4567 --name cards4play-app cards4play
+
+# Endpoint raíz (público / estado del servicio)
+
+curl.exe -i http://localhost:4567/
+
+# Ruta inexistente para validar manejo de 404
+
+curl.exe -i http://localhost:4567/tu-ruta
+
+# Sin credenciales en ruta protegida
+
+curl.exe -i http://localhost:4567/boosters
+
+# Con credenciales inválidas
+
+curl.exe -i -u TU_USUARIO:TU_CONTRASENA http://localhost:4567/boosters
+
+
+# Con credenciales de administrador por defecto (admin / admin123)
+
+curl.exe -i -u admin:admin123 http://localhost:4567/boosters
+curl.exe -i -u admin:admin123 http://localhost:4567/torneos
+
+# Prueba de validación enviando solo un campo (espera 400 por campo faltante)
+
+$json = '{"nombre":"Torneo Inicial"}'
+$json | curl.exe -i -X POST -u admin:admin123 http://localhost:4567/torneos -H "Content-Type: application/json" -d "@-"
+
+# Creación válida de torneo con todos los campos requeridos
+
+$json = '{"nombre":"Torneo Inicial","fecha":"2026-12-10","maxParticipantes":16}'
+$json | curl.exe -i -X POST -u admin:admin123 http://localhost:4567/torneos -H "Content-Type: application/json" -d "@-"
+
+# Consulta posterior para verificar persistencia
+
+curl.exe -i -u admin:admin123 http://localhost:4567/torneos
+
+
+
+Fueron las pruebas que realicé profe.
